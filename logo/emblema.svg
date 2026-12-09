@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs><path id="ring" d="M200,200 m-146,0 a146,146 0 1,1 292,0 a146,146 0 1,1 -292,0"/></defs>
+  <circle cx="200" cy="200" r="190" fill="#0b0b0c"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#c8ff1e" stroke-width="4"/>
+  <circle cx="200" cy="200" r="118" fill="none" stroke="#f3f3f0" stroke-opacity=".25" stroke-width="1.5"/>
+  <text font-family="Anton, Impact, sans-serif" font-size="27" fill="#f3f3f0"><textPath href="#ring" startOffset="0" textLength="905" lengthAdjust="spacing">FILIPPE NOGUEIRA ✦ PERSONAL TRAINER ✦</textPath></text>
+  <g transform="translate(200 196) scale(.82) translate(-95 -72)">
+    <g transform="skewX(-12)" fill="#f3f3f0">
+      <path d="M0 0 H86 L78 26 H28 V48 H66 L58 72 H28 V120 H0 Z"/>
+      <path d="M100 0 H128 L176 76 V0 H204 V120 H176 L128 44 V120 H100 Z"/>
+    </g>
+    <path d="M-34 142 C 46 174, 160 152, 240 36 C 172 132, 68 162, -34 142 Z" fill="#c8ff1e" stroke="#0b0b0c" stroke-width="7" paint-order="stroke"/>
+  </g>
+</svg>

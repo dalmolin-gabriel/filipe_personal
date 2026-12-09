@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0b0c;color:#f3f3f0;font-family:Inter,sans-serif;padding:48px}
+h1{font-family:Anton;font-weight:400;font-size:44px;margin:0 0 6px;text-transform:uppercase}
+p.sub{color:#9d9da3;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#151517;border:1px solid #2a2a2e;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:22px}
+.card h2{font-family:Anton;font-weight:400;font-size:26px;margin:0;text-transform:uppercase}
+.card h2 span{color:#c8ff1e}
+.stage{height:300px;display:grid;place-items:center;background:#0b0b0c;border-radius:16px}
+.svg{display:inline-grid;place-items:center}.svg svg{height:100%;width:auto;max-width:100%;display:block}
+.lock{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-6px}
+.lock b{font-family:Anton;font-weight:400;font-size:30px;letter-spacing:.04em;line-height:1}
+.lock i{font-style:normal;font-size:11px;letter-spacing:.32em;color:#c8ff1e;font-weight:700}
+.apps{display:flex;gap:16px;align-items:center}
+.ig{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(#f9ce34,#ee2a7b,#6228d7,#f9ce34)}
+.ig div{width:100%;height:100%;border-radius:50%;background:#0b0b0c;border:3px solid #151517;display:grid;place-items:center;overflow:hidden}
+.ig .svg{width:78%;height:78%}.ig .svg svg{width:100%;height:100%}
+.light{flex:1;height:84px;border-radius:14px;background:#f3f3f0;display:grid;place-items:center}
+.light .svg{height:64px}.light svg [fill="#f3f3f0"]{fill:#0b0b0c}.light svg [fill="#c8ff1e"]{fill:#86b300}.light svg [stroke="#0b0b0c"]{stroke:#f3f3f0}.light svg circle[fill="#0b0b0c"]{fill:#f3f3f0}.light svg text{fill:#0b0b0c}.light svg circle[stroke="#c8ff1e"]{stroke:#86b300}.light svg circle[stroke="#f3f3f0"]{stroke:#0b0b0c}
+.note{font-size:14px;color:#cfcfcb;line-height:1.5;margin:0}
+</style></head><body>
+<h1>Logo Filippe Nogueira</h1><p class="sub">Três caminhos. Cada um mostrado no fundo escuro, como foto de perfil e em fundo claro.</p>
+<div class="grid">
+ <div class="card"><h2><span>1.</span> Movimento</h2>
+  <div class="stage"><div style="display:flex;flex-direction:column;align-items:center"><span class="svg" data-svg="monograma.svg" style="height:170px"></span><div class="lock"><b>FILIPPE NOGUEIRA</b><i>PERSONAL TRAINER</i></div></div></div>
+  <div class="apps"><div class="ig"><div><span class="svg" data-svg="monograma.svg"></span></div></div><div class="light"><span class="svg" data-svg="monograma.svg"></span></div></div>
+  <p class="note">Letras fortes e inclinadas para a frente, como quem está correndo. A curva verde é a mesma ideia do logo atual, só que limpa e única.</p></div>
+ <div class="card"><h2><span>2.</span> Emblema</h2>
+  <div class="stage"><span class="svg" data-svg="emblema.svg" style="height:260px"></span></div>
+  <div class="apps"><div class="ig"><div style="border:0"><span class="svg" data-svg="emblema.svg" style="width:100%"></span></div></div><div class="light"><span class="svg" data-svg="emblema.svg"></span></div></div>
+  <p class="note">O monograma dentro de um selo redondo com o nome escrito em volta, estilo escudo de time. Fica ótimo em camiseta e foto de perfil.</p></div>
+ <div class="card"><h2><span>3.</span> Elegante</h2>
+  <div class="stage"><div style="display:flex;flex-direction:column;align-items:center"><span class="svg" data-svg="elegante.svg" style="height:190px"></span><div class="lock"><b style="font-family:'Playfair Display';font-weight:800;font-size:26px;letter-spacing:.12em">FILIPPE NOGUEIRA</b><i>PERSONAL TRAINER</i></div></div></div>
+  <div class="apps"><div class="ig"><div><span class="svg" data-svg="elegante.svg"></span></div></div><div class="light"><span class="svg" data-svg="elegante.svg"></span></div></div>
+  <p class="note">Mais perto do logo atual (letras com serifa), só que mais limpo e com a curva verde. Passa uma imagem mais premium.</p></div>
+</div><script>
+document.querySelectorAll('.svg').forEach(async el=>{const t=await (await fetch(el.dataset.svg)).text();el.innerHTML=t;const st=el.getAttribute('style');if(st)el.style.cssText=st;});
+</script></body></html>
