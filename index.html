@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Filippe Nogueira | Personal Trainer em Criciúma/SC</title>
-<meta name="claude:search" content="Modelo de site de página única para um personal trainer, pensado para o link da bio do Instagram. Visual escuro de academia com verde-limão, foto recortada na capa, vídeos de treino em loop, galeria automática e botão flutuante do WhatsApp. Também chamado de landing page fitness ou site de personal.">
+<meta name="claude:search" content="Modelo de site de página única para um personal trainer, pensado para o link da bio do Instagram. Visual escuro de academia com verde-limão, foto do treinador em campo na capa, vídeos de treino em loop, galeria automática e botão flutuante do WhatsApp. Também chamado de landing page fitness ou site de personal.">
 <meta name="description" content="Preparação física para o futebol, treinamento funcional e personal trainer com atendimento domiciliar em Criciúma/SC. Desde 2020, mais de 100 alunos atendidos.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,37 +70,30 @@ h2{font-size:clamp(2.6rem,8vw,5rem);margin-top:12px}
 .top .btn{display:none;padding:11px 20px;font-size:.85rem}
 
 /* hero */
-.hero{position:relative;min-height:100svh;padding:84px 0 32px;overflow:hidden;display:flex;align-items:center}
-.hero-bg{position:absolute;inset:0;pointer-events:none}
-.hero-bg .glow{position:absolute;width:120vw;max-width:900px;aspect-ratio:1;left:50%;top:46%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(200,255,30,.22),rgba(200,255,30,.05) 45%,transparent 68%)}
-.hero-bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 70%)}
-.hero-bg .word{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-family:var(--display);font-size:clamp(7rem,34vw,26rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);white-space:nowrap;letter-spacing:.02em}
-.hero-grid{position:relative;display:grid;grid-template-areas:"photo" "head" "foot";justify-items:center;gap:0}
-.hero-head{grid-area:head;position:relative;z-index:3;text-align:center;margin-top:-48px}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 34px}
+.hero-blur{display:none}
+.hero-stage{position:absolute;inset:0;z-index:1}
+.hero-photo{position:absolute;inset:0;overflow:hidden}
+.hero-photo .person{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% 18%;opacity:0;transform:scale(1.14);transition:opacity 1.2s .15s,transform 2.6s var(--ease) .15s}
+.ready .hero-photo .person{opacity:1;transform:scale(1.02)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.85) 0%,rgba(11,11,12,.25) 16%,rgba(11,11,12,0) 26%,rgba(11,11,12,0) 40%,rgba(11,11,12,.7) 60%,var(--bg) 86%),radial-gradient(ellipse at 20% 100%,rgba(200,255,30,.14),transparent 55%)}
+.badge{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;background:rgba(15,15,17,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);padding:9px 13px;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transition:opacity .8s 1.1s;animation:float 5s ease-in-out infinite}
+.ready .badge{opacity:1}
+.badge b{font-family:var(--display);font-weight:400;font-size:1.4rem;color:var(--accent);line-height:1}
+.badge span{font-size:.7rem;font-weight:600;color:var(--soft);line-height:1.2}
+.badge.b1{right:16px;top:24%}
+.badge.b2{right:16px;top:34%;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero-content{position:relative;z-index:3;text-align:center}
 .hero h1{font-size:clamp(4rem,19vw,8.5rem);text-shadow:0 10px 40px rgba(0,0,0,.6)}
 .hero h1 .outline{font-size:.5em;letter-spacing:.14em;margin-top:.12em}
 .hero h1 .l{display:inline-block;transform:translateY(105%);opacity:0;transition:transform .9s var(--ease),opacity .9s}
 .hero h1 .row{display:block;overflow:hidden;padding-top:.04em}
 .hero h1 .outline .l{color:transparent;-webkit-text-stroke:2px var(--text)}
 .ready .hero h1 .l{transform:none;opacity:1}
-.hero-photo{grid-area:photo;position:relative;z-index:2;width:min(100%,540px);display:flex;justify-content:center}
-.hero-photo .disc{position:absolute;bottom:6%;left:50%;width:min(82%,400px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 35%,#2c3a08,#141a04 60%,transparent 61%);border:1.5px solid rgba(200,255,30,.35)}
-.hero-photo .disc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(200,255,30,.25);animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero-photo .person{position:relative;width:auto;height:min(50svh,440px);max-width:86%;object-fit:contain;transform:translateY(40px) scale(.96);opacity:0;transition:transform 1.2s var(--ease) .25s,opacity 1.2s .25s;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
-.ready .hero-photo .person{transform:none;opacity:1}
-.badge{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;background:rgba(21,21,23,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:10px 14px;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transition:opacity .8s 1s;animation:float 5s ease-in-out infinite}
-.ready .badge{opacity:1}
-.badge b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--accent);line-height:1}
-.badge span{font-size:.72rem;font-weight:600;color:var(--soft);line-height:1.2}
-.badge.b1{left:0;top:38%}
-.badge.b2{right:0;top:52%;animation-delay:-2.5s}
-.badge .dot{width:9px;height:9px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2);animation:blink 1.6s infinite}
-@keyframes float{50%{transform:translateY(-10px)}}
-@keyframes blink{50%{opacity:.35}}
-.hero-foot{grid-area:foot;position:relative;z-index:3;text-align:center;margin-top:16px;opacity:0;transform:translateY(20px);transition:opacity .9s .7s,transform .9s var(--ease) .7s}
+.hero-foot{margin-top:14px;opacity:0;transform:translateY(20px);transition:opacity .9s .7s,transform .9s var(--ease) .7s}
 .ready .hero-foot{opacity:1;transform:none}
-.hero .roles{color:var(--soft);font-size:clamp(.98rem,2.6vw,1.12rem);max-width:520px;margin:0 auto 24px}
+.hero .roles{color:var(--soft);font-size:clamp(.98rem,2.6vw,1.12rem);max-width:520px;margin:0 auto 22px}
 .hero .roles b{color:var(--text);font-weight:600}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .scroll-cue{display:none}
@@ -128,7 +121,9 @@ h2{font-size:clamp(2.6rem,8vw,5rem);margin-top:12px}
 .photo.in .img{clip-path:inset(0 0 0 0 round 22px)}
 .photo img{aspect-ratio:4/5;object-fit:cover;width:100%;transform:scale(1.15);transition:transform 1.6s var(--ease)}
 .photo.in img{transform:scale(1)}
-.photo .tag{position:absolute;right:-8px;bottom:26px;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:.84rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.photo-col{max-width:440px;width:100%;margin-inline:auto}
+.photo-cap{margin-top:40px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:.95rem;color:var(--soft)}
+.photo-cap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
 .about p{color:var(--soft);margin-top:18px;font-size:1.05rem;max-width:58ch}
 .about h2 em{font-style:normal;color:var(--accent)}
 .values{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -221,12 +216,17 @@ footer a:hover{color:var(--text)}
 }
 @media (min-width:900px){
   .nav,.top .btn{display:flex}
-  .hero{padding:110px 0 60px}
-  .hero-head{margin-top:-64px}
-  .hero-photo{margin-top:0}
-  .hero-photo .person{height:min(50svh,500px);max-width:100%}
-  .hero-photo .disc{width:min(92%,460px)}
-  .hero-bg .word{top:auto;bottom:-4%}
+  .hero{justify-content:center;align-items:center;padding:100px 0 44px}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,11,12,.3),rgba(11,11,12,.55) 60%,var(--bg))}
+  .hero-blur{display:block;position:absolute;inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(60px) brightness(.45) saturate(1.3);z-index:0}
+  .hero-stage{position:relative;inset:auto;z-index:2}
+  .hero-photo{position:relative;inset:auto;height:min(52svh,520px);aspect-ratio:1089/1561;border-radius:28px;box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1)}
+  .hero-photo .person{object-position:center}
+  .hero-photo::after{background:linear-gradient(180deg,transparent 55%,rgba(11,11,12,.9))}
+  .badge.b1{right:auto;left:-150px;top:26%}
+  .badge.b2{right:-150px;top:56%}
+  .badge{padding:11px 15px}.badge b{font-size:1.6rem}.badge span{font-size:.75rem}
+  .hero-content{margin-top:-72px}
   .scroll-cue{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
   .scroll-cue i{width:22px;height:36px;border:2px solid var(--muted);border-radius:12px;position:relative}
   .scroll-cue i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--accent);animation:wheel 1.6s infinite}
@@ -267,17 +267,14 @@ footer a:hover{color:var(--text)}
 
 <main>
 <section class="hero" id="inicio">
-  <div class="hero-bg"><div class="grid"></div><div class="glow"></div><div class="word" id="bgword">TREINO</div></div>
-  <div class="wrap hero-grid">
-    <div class="hero-head">
-      <h1 aria-label="Filippe Nogueira"><span class="row" data-split>Filippe</span><span class="row outline" data-split>Nogueira</span></h1>
-    </div>
-    <div class="hero-photo" id="heroPhoto">
-      <div class="disc"></div>
-      <img class="person" id="person" src="assets/img/filippe-recorte.webp" alt="Filippe Nogueira, profissional de Educação Física, de braços cruzados e sorrindo" width="705" height="1220">
-      <div class="badge b1"><b>+100</b><span>alunos<br>atendidos</span></div>
-      <div class="badge b2"><b>2020</b><span>atuando<br>desde</span></div>
-    </div>
+  <img class="hero-blur" src="assets/img/capa.webp" alt="" aria-hidden="true">
+  <div class="hero-stage" id="heroPhoto">
+    <div class="hero-photo"><img class="person" id="person" src="assets/img/capa.webp" alt="Filippe Nogueira sorrindo no campo de treino, com atletas comemorando ao fundo" width="1089" height="1561" fetchpriority="high"></div>
+    <div class="badge b1"><b>+100</b><span>alunos<br>atendidos</span></div>
+    <div class="badge b2"><b>2020</b><span>atuando<br>desde</span></div>
+  </div>
+  <div class="wrap hero-content">
+    <h1 aria-label="Filippe Nogueira"><span class="row" data-split>Filippe</span><span class="row outline" data-split>Nogueira</span></h1>
     <div class="hero-foot">
       <p class="roles">Profissional de Educação Física. <b>Preparação física esportiva</b>, <b>treinamento funcional</b> e <b>personal trainer</b> com atendimento em casa.</p>
       <div class="ctas">
@@ -306,10 +303,11 @@ footer a:hover{color:var(--text)}
 
 <section class="about" id="sobre">
   <div class="wrap grid">
-    <div class="photo" id="aboutPhoto">
+    <div class="photo-col"><div class="photo" id="aboutPhoto">
       <div class="frame"></div>
-      <div class="img"><img src="assets/img/g05.webp" alt="Filippe Nogueira no campo de treino" loading="lazy"></div>
-      <div class="tag">Atendimento individualizado e humanizado</div>
+      <div class="img"><img src="assets/img/filippe.webp" alt="Filippe Nogueira de braços cruzados, sorrindo" loading="lazy"></div>
+    </div>
+      <p class="photo-cap">Atendimento individualizado e humanizado</p>
     </div>
     <div>
       <p class="eyebrow reveal">Sobre mim</p>
@@ -432,7 +430,7 @@ $$('[data-split]').forEach(el => {
 // preloader
 const loader = $('#loader'), pct = $('#pct');
 let p = 0;
-const finish = () => { pct.textContent = '100'; loader.classList.add('done'); document.body.classList.add('ready'); };
+const finish = () => { pct.textContent = '100'; loader.classList.add('done'); document.body.classList.add('ready'); setTimeout(() => loader.style.display = 'none', 1000); };
 if (reduce) finish();
 else {
   const t = setInterval(() => { p = Math.min(p + Math.ceil(Math.random() * 12), 96); pct.textContent = p; }, 60);
@@ -443,7 +441,7 @@ else {
 }
 
 // barra de progresso, topo que some/volta, parallax, faixa que acelera
-const bar = $('#progress'), topbar = $('#top'), person = $('#person'), bgword = $('#bgword'), mq = $('#mq'), wa = $('#wa');
+const bar = $('#progress'), topbar = $('#top'), person = $('#person'), mq = $('#mq'), wa = $('#wa');
 let lastY = scrollY, vel = 0, mqX = 0;
 const onScroll = () => {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
@@ -453,7 +451,6 @@ const onScroll = () => {
   vel += (y - lastY) * .15; lastY = y;
   if (!reduce && y < innerHeight * 1.2) {
     person.style.translate = `0 ${y * .12}px`;
-    bgword.style.translate = `${-y * .25}px 0`;
   }
   wa.classList.toggle('show', y > innerHeight * .55);
 };
@@ -542,7 +539,7 @@ function say(msg) {
 setTimeout(() => { if (wa.classList.contains('show')) say('Fale comigo! 💪'); }, 6000);
 
 // galeria automática em duas faixas + visualizador
-const photos = ['futebol-2','g01','g08','g02','g06','g10','g03','g12','g09','g04','g13','filippe','g14','g07','g11','g15','futebol-1'];
+const photos = ['futebol-2','g01','g08','g02','g06','g10','g03','g12','g09','g04','g13','g05','g14','g07','g11','g15','futebol-1'];
 const half = Math.ceil(photos.length / 2), sets = [photos.slice(0, half), photos.slice(half)];
 ['#row1', '#row2'].forEach((sel, r) => {
   const list = sets[r];
