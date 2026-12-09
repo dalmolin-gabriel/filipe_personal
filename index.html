@@ -75,18 +75,19 @@ h2{font-size:clamp(2.6rem,8vw,5rem);margin-top:12px}
 .hero-bg .glow{position:absolute;width:120vw;max-width:900px;aspect-ratio:1;left:50%;top:46%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(200,255,30,.22),rgba(200,255,30,.05) 45%,transparent 68%)}
 .hero-bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 70%)}
 .hero-bg .word{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-family:var(--display);font-size:clamp(7rem,34vw,26rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);white-space:nowrap;letter-spacing:.02em}
-.hero-grid{position:relative;display:grid;grid-template-areas:"head" "photo" "foot";gap:0}
-.hero-head{grid-area:head;position:relative;z-index:1;text-align:center}
-.hero h1{font-size:clamp(3.6rem,18vw,9.5rem);margin-top:6px}
+.hero-grid{position:relative;display:grid;grid-template-areas:"photo" "head" "foot";justify-items:center;gap:0}
+.hero-head{grid-area:head;position:relative;z-index:3;text-align:center;margin-top:-48px}
+.hero h1{font-size:clamp(4rem,19vw,8.5rem);text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.hero h1 .outline{font-size:.5em;letter-spacing:.14em;margin-top:.12em}
 .hero h1 .l{display:inline-block;transform:translateY(105%);opacity:0;transition:transform .9s var(--ease),opacity .9s}
 .hero h1 .row{display:block;overflow:hidden;padding-top:.04em}
 .hero h1 .outline .l{color:transparent;-webkit-text-stroke:2px var(--text)}
 .ready .hero h1 .l{transform:none;opacity:1}
-.hero-photo{grid-area:photo;position:relative;z-index:2;margin-top:-56px;display:flex;justify-content:center}
+.hero-photo{grid-area:photo;position:relative;z-index:2;width:min(100%,540px);display:flex;justify-content:center}
 .hero-photo .disc{position:absolute;bottom:6%;left:50%;width:min(82%,400px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 35%,#2c3a08,#141a04 60%,transparent 61%);border:1.5px solid rgba(200,255,30,.35)}
 .hero-photo .disc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed rgba(200,255,30,.25);animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero-photo .person{position:relative;width:auto;height:min(47svh,420px);max-width:86%;object-fit:contain;transform:translateY(40px) scale(.96);opacity:0;transition:transform 1.2s var(--ease) .25s,opacity 1.2s .25s;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.hero-photo .person{position:relative;width:auto;height:min(50svh,440px);max-width:86%;object-fit:contain;transform:translateY(40px) scale(.96);opacity:0;transition:transform 1.2s var(--ease) .25s,opacity 1.2s .25s;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
 .ready .hero-photo .person{transform:none;opacity:1}
 .badge{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;background:rgba(21,21,23,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:10px 14px;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transition:opacity .8s 1s;animation:float 5s ease-in-out infinite}
 .ready .badge{opacity:1}
@@ -97,7 +98,7 @@ h2{font-size:clamp(2.6rem,8vw,5rem);margin-top:12px}
 .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2);animation:blink 1.6s infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 @keyframes blink{50%{opacity:.35}}
-.hero-foot{grid-area:foot;position:relative;z-index:3;text-align:center;margin-top:-8px;opacity:0;transform:translateY(20px);transition:opacity .9s .7s,transform .9s var(--ease) .7s}
+.hero-foot{grid-area:foot;position:relative;z-index:3;text-align:center;margin-top:16px;opacity:0;transform:translateY(20px);transition:opacity .9s .7s,transform .9s var(--ease) .7s}
 .ready .hero-foot{opacity:1;transform:none}
 .hero .roles{color:var(--soft);font-size:clamp(.98rem,2.6vw,1.12rem);max-width:520px;margin:0 auto 24px}
 .hero .roles b{color:var(--text);font-weight:600}
@@ -105,7 +106,7 @@ h2{font-size:clamp(2.6rem,8vw,5rem);margin-top:12px}
 .scroll-cue{display:none}
 
 /* marquee */
-.marquee{background:var(--accent);color:#0b0b0c;overflow:hidden;transform:rotate(-2deg);margin:0 -12px;position:relative;z-index:3}
+.marquee{background:var(--accent);color:#0b0b0c;overflow:hidden;position:relative;z-index:3}
 .marquee .track{display:flex;width:max-content;will-change:transform}
 .marquee span{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;padding:14px 0;white-space:nowrap}
 .marquee span::after{content:"✦";margin:0 22px}
@@ -221,18 +222,12 @@ footer a:hover{color:var(--text)}
 @media (min-width:900px){
   .nav,.top .btn{display:flex}
   .hero{padding:110px 0 60px}
-  .hero-grid{grid-template-columns:1.1fr .9fr;grid-template-areas:"head photo" "foot photo";align-items:center;column-gap:40px}
-  .hero-head,.hero-foot{text-align:left}
-  .hero-head{align-self:end}
-  .hero-foot{align-self:start;margin-top:24px}
-  .hero .roles{margin-left:0}
-  .ctas{justify-content:flex-start}
+  .hero-head{margin-top:-64px}
   .hero-photo{margin-top:0}
-  .hero-photo .person{height:min(76svh,640px);max-width:100%}
+  .hero-photo .person{height:min(50svh,500px);max-width:100%}
   .hero-photo .disc{width:min(92%,460px)}
-  .hero-bg .glow{left:72%}
   .hero-bg .word{top:auto;bottom:-4%}
-  .scroll-cue{display:flex;align-items:center;gap:10px;margin-top:40px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .scroll-cue{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
   .scroll-cue i{width:22px;height:36px;border:2px solid var(--muted);border-radius:12px;position:relative}
   .scroll-cue i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--accent);animation:wheel 1.6s infinite}
   @keyframes wheel{to{transform:translateY(12px);opacity:0}}
@@ -275,7 +270,6 @@ footer a:hover{color:var(--text)}
   <div class="hero-bg"><div class="grid"></div><div class="glow"></div><div class="word" id="bgword">TREINO</div></div>
   <div class="wrap hero-grid">
     <div class="hero-head">
-      <p class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Criciúma · SC</p>
       <h1 aria-label="Filippe Nogueira"><span class="row" data-split>Filippe</span><span class="row outline" data-split>Nogueira</span></h1>
     </div>
     <div class="hero-photo" id="heroPhoto">
@@ -355,12 +349,12 @@ footer a:hover{color:var(--text)}
       </div>
     </article>
 
-    <article class="service" id="personal" data-bubble="Treino na sua casa 🏠">
+    <article class="service" id="personal" data-bubble="Treino em sua residência 🏠">
       <div class="media tilt"><video muted loop playsinline preload="none" poster="assets/video/personal.jpg"><source src="assets/video/personal.mp4" type="video/mp4"></video><span class="num">03</span><span class="bar"><i></i></span></div>
       <div>
         <h3 class="reveal">Personal trainer e atendimento domiciliar</h3>
         <p class="reveal d1">Atendimentos personalizados, para quem busca praticidade e acompanhamento individualizado. O trabalho contempla adultos, casais e idosos, com treinamentos adaptados às condições físicas, à rotina e aos objetivos de cada pessoa.</p>
-        <ul class="chips reveal d2"><li>Adultos</li><li>Casais</li><li>Idosos</li><li>Na sua casa</li></ul>
+        <ul class="chips reveal d2"><li>Adultos</li><li>Casais</li><li>Idosos</li><li>Em sua residência</li></ul>
         <a class="btn btn-accent mag reveal d3" data-wa="Olá Filippe! Tenho interesse no personal trainer / atendimento domiciliar." target="_blank" rel="noopener">Quero um personal →</a>
       </div>
     </article>
