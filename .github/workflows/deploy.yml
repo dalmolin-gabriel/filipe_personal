@@ -11,11 +11,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: deploy
+  group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   github-pages:
+    if: github.ref == 'refs/heads/claude/laughing-mayer-mre1le'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
