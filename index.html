@@ -114,6 +114,19 @@ h2{font-size:clamp(2.6rem,8vw,5rem);margin-top:12px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .scroll-cue{display:none}
 
+/* atletas */
+.athletes{padding:90px 0 40px}
+.ath-lead{color:var(--soft);max-width:520px;margin-top:12px}
+.ath-list{list-style:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 20px 10px;scrollbar-width:none}
+.ath-list::-webkit-scrollbar{display:none}
+.ath{flex:0 0 74%;scroll-snap-align:center;position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#141416}
+.ath-img{aspect-ratio:4/5;overflow:hidden}
+.ath-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ath:hover .ath-img img{transform:scale(1.05)}
+.ath-info{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(8,8,9,.92) 55%)}
+.ath-info b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem;text-transform:uppercase;line-height:1}
+.ath-info span{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;line-height:1.3;color:#0b0b0c;background:var(--accent);padding:5px 10px;border-radius:8px}
+@media (min-width:900px){.ath-list{max-width:1180px;margin:0 auto;padding:36px 24px 10px;overflow:visible;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.ath-info b{font-size:1.9rem}}
 /* tópicos */
 .topics{position:relative;z-index:3;padding:28px 0 0}
 .topics ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -376,6 +389,15 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
+<section class="athletes" id="atletas" data-bubble="Preparação para atletas ⚽">
+  <div class="wrap">
+    <p class="eyebrow reveal">Atletas</p>
+    <h2 class="reveal d1">Quem treina <em>comigo</em></h2>
+    <p class="ath-lead reveal d2">Preparação física de atletas em pré-temporada e de profissionais da arbitragem.</p>
+  </div>
+  <ul class="ath-list"><li class="ath reveal d0"><div class="ath-img"><img src="assets/img/atleta-3.webp" alt="Daniel, atleta profissional de futebol, em disputa de bola num estádio" loading="lazy" width="800" height="1000"></div><div class="ath-info"><b>Daniel</b><span>Atleta profissional de futebol</span></div></li><li class="ath reveal d1"><div class="ath-img"><img src="assets/img/atleta-2.webp" alt="Alberty, atleta sub-20 do Brusque, em campo" loading="lazy" width="800" height="1000"></div><div class="ath-info"><b>Alberty</b><span>Atleta sub-20 do Brusque</span></div></li><li class="ath reveal d2"><div class="ath-img"><img src="assets/img/atleta-1.webp" alt="Douglas, árbitro auxiliar, com a bandeira na lateral do campo" loading="lazy" width="800" height="1000"></div><div class="ath-info"><b>Douglas</b><span>Árbitro auxiliar</span></div></li></ul>
+</section>
+
 <section class="how">
   <div class="wrap">
     <p class="eyebrow reveal">Como começar</p>
@@ -536,7 +558,7 @@ const so = new IntersectionObserver(es => es.forEach(e => {
   const msg = e.target.dataset.bubble;
   if (msg && !e.target.dataset.said) { e.target.dataset.said = 1; say(msg); }
 }), {rootMargin:'-45% 0px -45% 0px'});
-$$('.service, #sobre, #galeria').forEach(s => so.observe(s));
+$$('.service, #sobre, #atletas, #galeria').forEach(s => so.observe(s));
 
 // balão do WhatsApp muda conforme a seção
 const bubble = $('#bubble'); let bt;
