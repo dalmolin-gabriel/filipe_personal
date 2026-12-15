@@ -114,6 +114,19 @@ h2{font-size:clamp(2.6rem,8vw,5rem);margin-top:12px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .scroll-cue{display:none}
 
+/* feedback */
+.feedback{padding:80px 0 40px}
+.fb-grid{display:grid;gap:30px;align-items:center}
+.feedback h2 em{font-style:normal;color:var(--accent)}
+.fb-lead{color:var(--soft);max-width:460px;margin:14px 0 22px}
+.fb-video{position:relative;width:min(100%,340px);margin:0 auto;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 6px rgba(200,255,30,.08)}
+.fb-video video{width:100%;height:100%;object-fit:cover;display:block}
+.fb-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(transparent 40%,rgba(0,0,0,.55));border:0;color:#0b0b0c;cursor:pointer;font:inherit}
+.fb-play svg{width:74px;height:74px;padding:20px 18px 20px 22px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 10px rgba(200,255,30,.25);animation:pulse 2s ease-in-out infinite}
+.fb-play span{color:#fff;font-weight:700;font-size:.9rem;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.fb-video.playing .fb-play{display:none}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(200,255,30,.08)}}
+@media (min-width:900px){.fb-grid{grid-template-columns:1fr 1fr;gap:60px}.fb-video{margin:0}}
 /* atletas */
 .athletes{padding:90px 0 40px}
 .ath-lead{color:var(--soft);max-width:520px;margin-top:14px}
@@ -400,6 +413,21 @@ footer a:hover{color:var(--text)}
   <ul class="ath-list"><li class="ath reveal d0"><div class="ath-img"><img src="assets/img/atleta-3.webp" alt="Daniel, atleta profissional de futebol, em disputa de bola num estádio" loading="lazy" width="800" height="1000"></div><div class="ath-info"><b>Daniel</b><span>Atleta profissional de futebol</span></div></li><li class="ath reveal d1"><div class="ath-img"><img src="assets/img/atleta-2.webp" alt="Alberty, atleta sub-20 do Brusque, em campo" loading="lazy" width="800" height="1000"></div><div class="ath-info"><b>Alberty</b><span>Atleta sub-20 do Brusque</span></div></li><li class="ath reveal d2"><div class="ath-img"><img src="assets/img/atleta-4.webp" alt="Bruno, zagueiro sub-23, conduzindo a bola em campo" loading="lazy" width="800" height="1000"></div><div class="ath-info"><b>Bruno</b><span>Zagueiro sub-23</span></div></li><li class="ath reveal d3"><div class="ath-img"><img src="assets/img/atleta-5.webp" alt="Henri, atleta sub-20 do Caxias, em campo de uniforme grená" loading="lazy" width="800" height="1000"></div><div class="ath-info"><b>Henri</b><span>Atleta sub-20 do Caxias</span></div></li><li class="ath reveal d3"><div class="ath-img"><img src="assets/img/atleta-1.webp" alt="Douglas, árbitro auxiliar, com a bandeira na lateral do campo" loading="lazy" width="800" height="1000"></div><div class="ath-info"><b>Douglas</b><span>Árbitro auxiliar</span></div></li></ul>
 </section>
 
+<section class="feedback" id="feedback" data-bubble="Vem treinar também 💚">
+  <div class="wrap fb-grid">
+    <div>
+      <p class="eyebrow reveal">Feedback</p>
+      <h2 class="reveal d1">Quem treina <em>recomenda</em></h2>
+      <p class="fb-lead reveal d2">Veja o depoimento de uma aluna sobre os treinos e o acompanhamento.</p>
+      <a class="btn btn-accent mag reveal d3" data-wa="Olá Filippe! Vi o depoimento no seu site e quero começar a treinar." target="_blank" rel="noopener">Quero começar também →</a>
+    </div>
+    <div class="fb-video reveal d2">
+      <video id="fbVideo" src="assets/video/depoimento.mp4" poster="assets/video/depoimento.jpg" preload="none" playsinline width="576" height="1024"></video>
+      <button class="fb-play" id="fbPlay" type="button" aria-label="Assistir depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Assistir · 1 min</span></button>
+    </div>
+  </div>
+</section>
+
 <section class="how">
   <div class="wrap">
     <p class="eyebrow reveal">Como começar</p>
@@ -560,7 +588,15 @@ const so = new IntersectionObserver(es => es.forEach(e => {
   const msg = e.target.dataset.bubble;
   if (msg && !e.target.dataset.said) { e.target.dataset.said = 1; say(msg); }
 }), {rootMargin:'-45% 0px -45% 0px'});
-$$('.service, #sobre, #atletas, #galeria').forEach(s => so.observe(s));
+$$('.service, #sobre, #atletas, #feedback, #galeria').forEach(s => so.observe(s));
+
+// depoimento: play com som ao tocar
+const fbV = document.getElementById('fbVideo'), fbBox = fbV && fbV.parentElement;
+if (fbV) {
+  document.getElementById('fbPlay').addEventListener('click', () => { fbBox.classList.add('playing'); fbV.play(); });
+  fbV.addEventListener('play', () => { fbBox.classList.add('playing'); fbV.controls = true; });
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !fbV.paused) fbV.pause(); }), {threshold:.2}).observe(fbV);
+}
 
 // balão do WhatsApp muda conforme a seção
 const bubble = $('#bubble'); let bt;
